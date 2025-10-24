@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HomePage</title>
+</head>
+<body>
+<h1>Welcome to ...</h1>
+<img th:src="@{/image/TacoCloud.png}" alt="TacoCloud.png">
+
+<form th:object="${taco}" method="POST">
+  <div>
+    <h3>Designate your wrap:</h3>
+    <label>
+      <div th:each="ingredient : ${wrap}">
+        <input type="checkbox" th:field="*{ingredients}"
+               th:value="${ingredient.id}">
+        <span th:text="${ingredient.name}">INGREDIENT</span>
+      </div>
+    </label>
+  </div>
+  <div>
+    <h3>Pick your protein:</h3>
+    <label>
+      <div th:each="ingredient : ${protein}">
+        <input type="checkbox" th:field="*{ingredients}"
+               th:value="${ingredient.id}">
+        <span th:text="${ingredient.name}">INGREDIENT</span>
+      </div>
+    </label>
+  </div>
+  <div>
+    <h3>Choose your cheese:</h3>
+    <label>
+      <div th:each="ingredient : ${cheese}">
+        <input type="checkbox" th:field="*{ingredients}"
+               th:value="${ingredient.id}">
+        <span th:text="${ingredient.name}">INGREDIENT</span>
+      </div>
+    </label>
+  </div>
+  <div>
+    <h3>Determine your veggies:</h3>
+    <label>
+      <div th:each="ingredient : ${veggies}">
+        <input type="checkbox" th:field="*{ingredients}"
+               th:value="${ingredient.id}">
+        <span th:text="${ingredient.name}">INGREDIENT</span>
+      </div>
+    </label>
+  </div>
+  <div>
+    <h3>Select your sauce:</h3>
+    <label>
+      <div th:each="ingredient : ${sauce}">
+        <input type="checkbox" th:field="*{ingredients}"
+               th:value="${ingredient.id}">
+        <span th:text="${ingredient.name}">INGREDIENT</span>
+      </div>
+    </label>
+  </div>
+  <div>
+    <span style="color: red" th:if="${#fields.hasErrors('ingredients')}"
+          th:errors="*{ingredients}">Ingredient Choose Errors</span>
+  </div>
+  <div>
+    <h3>Name of your creation:</h3>
+    <label>
+      <input type="text" th:field="*{name}">
+      <span style="color: red" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Creation Name Errors</span>
+    </label>
+  </div>
+  <button type="submit">Submit Your Taco</button>
+</form>
+</body>
+</html>

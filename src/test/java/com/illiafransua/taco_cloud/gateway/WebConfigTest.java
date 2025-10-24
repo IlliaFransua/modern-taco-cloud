@@ -6,21 +6,22 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
-import com.illiafransua.taco_cloud.gateway.controller.HomePageController;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.web.servlet.MockMvc;
 
-@WebMvcTest(HomePageController.class)
-public class HomeControllerTest {
+@WebMvcTest
+public class WebConfigTest {
 
   @Autowired
   private MockMvc mockMvc;
 
+  @Test
   public void testHomePage() throws Exception {
     mockMvc.perform(get("/"))
         .andExpect(status().isOk())
-        .andExpect(view().name("home"))
+        .andExpect(view().name("home-page"))
         .andExpect(content().string(containsString("Welcome to ...")));
   }
 }
