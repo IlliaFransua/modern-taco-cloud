@@ -1,6 +1,6 @@
 package com.illiafransua.taco_cloud.gateway.convertor;
 
-import com.illiafransua.taco_cloud.gateway.data.Ingredient;
+import com.illiafransua.taco_cloud.gateway.entity.Ingredient;
 import com.illiafransua.taco_cloud.gateway.repository.IngredientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.convert.converter.Converter;

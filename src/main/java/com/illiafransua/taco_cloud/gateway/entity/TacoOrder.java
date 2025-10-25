@@ -1,5 +1,11 @@
-package com.illiafransua.taco_cloud.gateway.data;
+package com.illiafransua.taco_cloud.gateway.entity;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -11,17 +17,16 @@ import java.util.Date;
 import java.util.List;
 import lombok.Data;
 import org.hibernate.validator.constraints.CreditCardNumber;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.relational.core.mapping.Table;
 
 @Data
-@Table
+@Entity
 public class TacoOrder implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 1L;
 
   @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
   private long id;
 
   private Date placedAt = new Date();
@@ -50,6 +55,7 @@ public class TacoOrder implements Serializable {
   @Digits(integer = 3, fraction = 0, message = "Invalid CVV (3 whole numbers are required)")
   private String ccCVV;
 
+  @OneToMany(cascade = CascadeType.ALL)
   @NotEmpty(message = "Your order must contain at least one taco")
   private List<Taco> tacos = new ArrayList<>();
 

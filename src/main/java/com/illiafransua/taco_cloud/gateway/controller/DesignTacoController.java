@@ -1,9 +1,9 @@
 package com.illiafransua.taco_cloud.gateway.controller;
 
-import com.illiafransua.taco_cloud.gateway.data.Ingredient;
-import com.illiafransua.taco_cloud.gateway.data.Ingredient.Type;
-import com.illiafransua.taco_cloud.gateway.data.Taco;
-import com.illiafransua.taco_cloud.gateway.data.TacoOrder;
+import com.illiafransua.taco_cloud.gateway.entity.Ingredient;
+import com.illiafransua.taco_cloud.gateway.entity.Ingredient.Type;
+import com.illiafransua.taco_cloud.gateway.entity.Taco;
+import com.illiafransua.taco_cloud.gateway.entity.TacoOrder;
 import com.illiafransua.taco_cloud.gateway.repository.IngredientRepository;
 import jakarta.validation.Valid;
 import java.util.List;
