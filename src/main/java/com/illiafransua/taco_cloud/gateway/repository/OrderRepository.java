@@ -4,10 +4,10 @@ import com.illiafransua.taco_cloud.gateway.entity.TacoOrder;
 import jakarta.validation.constraints.NotBlank;
 import java.util.Date;
 import java.util.List;
-import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
-public interface OrderRepository extends CrudRepository<TacoOrder, Long> {
+public interface OrderRepository extends CrudRepository<TacoOrder, String> {
 
   List<TacoOrder> findByDeliveryZip(
       @NotBlank(message = "Delivery zip is required") String deliveryZip);
@@ -24,6 +24,6 @@ public interface OrderRepository extends CrudRepository<TacoOrder, Long> {
   List<TacoOrder> findByDeliveryCityOrderByDeliveryStreet(
       @NotBlank String deliveryCity);
 
-  @Query("SELECT tacoOrder FROM TacoOrder tacoOrder WHERE tacoOrder.deliveryCity = 'Seattle'")
+  @Query("{'deliveryCity': 'Seattle'}")
   List<TacoOrder> readOrdersDeliveredToSeattle();
 }
