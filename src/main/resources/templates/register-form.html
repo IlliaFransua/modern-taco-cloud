@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+</head>
+<body>
+<h1>Register</h1>
+
+<img th:src="@{/image/TacoCloud.png}" alt="TacoCloud.png">
+
+<form method="POST" th:action="@{/register}" th:object="${registerForm}">
+
+  <div>
+    <label>Username</label>
+    <label><input type="text" th:field="*{username}"></label>
+    <span style="color: red" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Username Error</span>
+  </div>
+  <div>
+    <label>Password</label>
+    <label><input type="password" th:field="*{password}"></label>
+    <span style="color: red" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Username Error</span>
+  </div>
+  <div>
+    <label>Full Name</label>
+    <label><input type="text" th:field="*{fullName}"></label>
+    <span style="color: red" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Username Error</span>
+  </div>
+  <div>
+    <label>Street</label>
+    <label><input type="text" th:field="*{street}"></label>
+    <span style="color: red" th:if="${#fields.hasErrors('street')}" th:errors="*{street}">Username Error</span>
+  </div>
+  <div>
+    <label>City</label>
+    <label><input type="text" th:field="*{city}"></label>
+    <span style="color: red" th:if="${#fields.hasErrors('city')}"
+          th:errors="*{city}">Username Error</span>
+  </div>
+  <div>
+    <label>State</label>
+    <label><input type="text" th:field="*{state}"></label>
+    <span style="color: red" th:if="${#fields.hasErrors('state')}" th:errors="*{state}">Username Error</span>
+  </div>
+  <div>
+    <label>Zip</label>
+    <label><input type="text" th:field="*{zip}"></label>
+    <span style="color: red" th:if="${#fields.hasErrors('zip')}"
+          th:errors="*{zip}">Username Error</span>
+  </div>
+  <div>
+    <label>Phone Number</label>
+    <label><input type="text" th:field="*{phoneNumber}"></label>
+    <span th:if="${#fields.hasErrors('phoneNumber')}"
+          th:errors="*{phoneNumber}">Phone Number Error</span>
+  </div>
+
+  <input type="submit" value="Register">
+</form>
+
+</body>
+</html>

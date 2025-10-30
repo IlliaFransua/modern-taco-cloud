@@ -10,6 +10,9 @@
 <img th:src="@{/image/TacoCloud.png}" alt="TacoCloud.png">
 
 <form th:object="${taco}" method="POST">
+  <input type="hidden" th:name="${_csrf.getParameterName()}"
+         th:value="${_csrf.getToken()}">
+
   <div>
     <h3>Designate your wrap:</h3>
     <label>
