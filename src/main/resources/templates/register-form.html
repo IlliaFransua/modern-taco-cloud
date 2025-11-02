@@ -11,7 +11,6 @@
 <img th:src="@{/image/TacoCloud.png}" alt="TacoCloud.png">
 
 <form method="POST" th:action="@{/register}" th:object="${registerForm}">
-
   <div>
     <label>Username</label>
     <label><input type="text" th:field="*{username}"></label>
