@@ -4,26 +4,21 @@ import com.illiafransua.taco_cloud.gateway.repository.UserRepository;
 import com.illiafransua.taco_cloud.gateway.service.CustomOAuth2UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
   private final CustomOAuth2UserService customOAuth2UserService;
 
   public SecurityConfig(CustomOAuth2UserService customOAuth2UserService) {
     this.customOAuth2UserService = customOAuth2UserService;
-  }
-
-  @Bean
-  public PasswordEncoder passwordEncoder() {
-    return new BCryptPasswordEncoder();
   }
 
   @Bean
@@ -41,6 +36,7 @@ public class SecurityConfig {
 
         .authorizeHttpRequests(request -> request
             .requestMatchers("/design", "/orders/**").hasRole("USER")
+            .requestMatchers("/admin/**").hasRole("ADMIN")
             .requestMatchers("/h2-console/**", "/error").permitAll()
             .requestMatchers("/", "/register", "/login", "/style/**",
                 "/image/**", "/script/**").permitAll()

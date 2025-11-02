@@ -27,7 +27,7 @@ public class RegisterForm {
   public User toUser(PasswordEncoder encoder) {
     return new User(username, encoder.encode(password),
         fullName, street, city, state, zip, phoneNumber,
-        null, null, null);
+        null, null, null, null);
   }
 
 }

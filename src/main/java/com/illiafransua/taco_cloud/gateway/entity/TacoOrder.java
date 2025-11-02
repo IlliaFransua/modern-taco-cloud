@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
@@ -23,7 +24,7 @@ import org.hibernate.validator.constraints.CreditCardNumber;
 public class TacoOrder implements Serializable {
 
   @Serial
-  private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 2L;
 
   @Id
   @GeneratedValue(strategy = GenerationType.AUTO)
@@ -58,6 +59,9 @@ public class TacoOrder implements Serializable {
   @OneToMany(cascade = CascadeType.ALL)
   @NotEmpty(message = "Your order must contain at least one taco")
   private List<Taco> tacos = new ArrayList<>();
+
+  @ManyToOne
+  private User user;
 
   public void addTaco(Taco taco) {
     this.tacos.add(taco);

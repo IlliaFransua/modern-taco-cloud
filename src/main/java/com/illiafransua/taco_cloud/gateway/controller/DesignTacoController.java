@@ -4,7 +4,7 @@ import com.illiafransua.taco_cloud.gateway.entity.Ingredient;
 import com.illiafransua.taco_cloud.gateway.entity.Ingredient.Type;
 import com.illiafransua.taco_cloud.gateway.entity.Taco;
 import com.illiafransua.taco_cloud.gateway.entity.TacoOrder;
-import com.illiafransua.taco_cloud.gateway.repository.IngredientRepository;
+import com.illiafransua.taco_cloud.gateway.service.IngredientService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Locale;
@@ -25,15 +25,15 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 @SessionAttributes("tacoOrder")
 public class DesignTacoController {
 
-  private final IngredientRepository ingredientRepository;
+  private final IngredientService ingredientService;
 
-  public DesignTacoController(IngredientRepository ingredientRepository) {
-    this.ingredientRepository = ingredientRepository;
+  public DesignTacoController(IngredientService ingredientService) {
+    this.ingredientService = ingredientService;
   }
 
   @ModelAttribute
   public void addIngredientsToModel(Model model) {
-    List<Ingredient> ingredients = (List<Ingredient>) ingredientRepository.findAll();
+    List<Ingredient> ingredients = ingredientService.findAll();
     Type[] types = Ingredient.Type.values();
     for (Type type : types) {
       model.addAttribute(type.toString().toLowerCase(Locale.ROOT),
@@ -61,11 +61,14 @@ public class DesignTacoController {
       @ModelAttribute("taco") @Valid Taco taco,
       Errors errors,
       @ModelAttribute("tacoOrder") TacoOrder order) {
+
     if (errors.hasErrors()) {
       return "design";
     }
+    
     order.addTaco(taco);
     log.info("Processing Taco: {}", taco);
+
     return "redirect:/orders/current";
   }
 

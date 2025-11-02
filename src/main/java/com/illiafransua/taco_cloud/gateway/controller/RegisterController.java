@@ -1,10 +1,8 @@
 package com.illiafransua.taco_cloud.gateway.controller;
 
 import com.illiafransua.taco_cloud.gateway.entity.RegisterForm;
-import com.illiafransua.taco_cloud.gateway.entity.User;
-import com.illiafransua.taco_cloud.gateway.repository.UserRepository;
+import com.illiafransua.taco_cloud.gateway.service.UserService;
 import jakarta.validation.Valid;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,12 +14,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/register")
 public class RegisterController {
 
-  private final UserRepository userRepository;
-  private final PasswordEncoder passwordEncoder;
+  private final UserService userService;
 
-  public RegisterController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
-    this.userRepository = userRepository;
-    this.passwordEncoder = passwordEncoder;
+  public RegisterController(UserService userService) {
+    this.userService = userService;
   }
 
   @ModelAttribute(name = "registerForm")
@@ -38,11 +34,12 @@ public class RegisterController {
   public String processRegistration(
       @ModelAttribute @Valid RegisterForm registrationForm,
       Errors errors) {
+
     if (errors.hasErrors()) {
       return "register-form";
     }
-    User user = registrationForm.toUser(passwordEncoder);
-    userRepository.save(user);
+
+    userService.registerNewUser(registrationForm);
     return "redirect:/login";
   }
 }
