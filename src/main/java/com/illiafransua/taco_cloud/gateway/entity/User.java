@@ -10,7 +10,6 @@ import java.util.List;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,7 +17,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 @Data
 @Entity
 @Table(name = "taco_user")
-@RequiredArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED, force = true)
 public class User implements UserDetails {
 
@@ -34,6 +32,26 @@ public class User implements UserDetails {
   private final String state;
   private final String zip;
   private final String phoneNumber;
+
+  private final String email;
+  private final String provider;
+  private final String providerId;
+
+  public User(String username, String password, String fullName, String street, String city,
+      String state, String zip, String phoneNumber, String email, String provider,
+      String providerId) {
+    this.username = username;
+    this.password = password;
+    this.fullName = fullName;
+    this.street = street;
+    this.city = city;
+    this.state = state;
+    this.zip = zip;
+    this.phoneNumber = phoneNumber;
+    this.email = email;
+    this.provider = provider;
+    this.providerId = providerId;
+  }
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
