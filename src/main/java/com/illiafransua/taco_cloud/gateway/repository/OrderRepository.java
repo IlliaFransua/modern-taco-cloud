@@ -1,9 +1,11 @@
 package com.illiafransua.taco_cloud.gateway.repository;
 
 import com.illiafransua.taco_cloud.gateway.entity.TacoOrder;
+import com.illiafransua.taco_cloud.gateway.entity.User;
 import jakarta.validation.constraints.NotBlank;
 import java.util.Date;
 import java.util.List;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
@@ -26,4 +28,6 @@ public interface OrderRepository extends CrudRepository<TacoOrder, Long> {
 
   @Query("SELECT tacoOrder FROM TacoOrder tacoOrder WHERE tacoOrder.deliveryCity = 'Seattle'")
   List<TacoOrder> readOrdersDeliveredToSeattle();
+
+  List<TacoOrder> getAllOrdersByUser(User user, Pageable pageable);
 }
