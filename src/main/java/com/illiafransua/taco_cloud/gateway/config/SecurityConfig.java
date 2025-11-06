@@ -40,7 +40,7 @@ public class SecurityConfig {
             .requestMatchers("/h2-console/**", "/error").permitAll()
             .requestMatchers("/", "/register", "/login", "/api/tacos", "/style/**",
                 "/image/**", "/script/**").permitAll()
-            .anyRequest().authenticated()
+            .anyRequest().permitAll()
         )
 
         .oauth2Login(oauth2 -> oauth2
