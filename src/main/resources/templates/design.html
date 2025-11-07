@@ -9,7 +9,7 @@
 <h1>Welcome to ...</h1>
 <img th:src="@{/image/TacoCloud.png}" alt="TacoCloud.png">
 
-<form th:object="${taco}" method="POST">
+<form method="POST" th:object="${taco}" th:action="@{/design}">
   <div>
     <h3>Designate your wrap:</h3>
     <label>
